@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Homework · Before Class 7</title>
+<style>
+  :root{
+    --green:#2D4A3E; --cream:#F5EFE4; --paper:#FBF8F1; --terra:#C4622D;
+    --terraLite:#E8915A; --ink:#23382F; --muted:#7C8C82; --line:#D8CFBE; --good:#3E7C59;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;}
+  body{min-height:100vh;background:var(--green);color:var(--cream);font-family:Calibri,"Segoe UI",system-ui,sans-serif;padding:28px 16px 48px;}
+  .wrap{max-width:640px;margin:0 auto;}
+  .eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:11px;font-weight:700;color:var(--terraLite);display:flex;justify-content:space-between;align-items:baseline;}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:30px;line-height:1.15;margin:8px 0 4px;color:#fff;}
+  .lede{font-size:15px;color:#C9D6CD;margin:0 0 26px;max-width:54ch;}
+  .card{background:var(--paper);color:var(--ink);border-radius:14px;padding:20px 20px 22px;margin:0 0 18px;box-shadow:0 10px 24px rgba(0,0,0,.18);}
+  .tasknum{font-family:Georgia,serif;font-size:13px;font-weight:700;color:#fff;background:var(--terra);width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 26px;}
+  .thead{display:flex;gap:12px;align-items:center;margin-bottom:4px;}
+  .ttitle{font-family:Georgia,serif;font-size:19px;color:var(--ink);}
+  .time{font-size:12px;color:var(--muted);margin-left:auto;font-weight:600;}
+  .tsub{font-size:13px;color:var(--muted);margin:2px 0 14px 38px;}
+  .btn{font-family:Calibri,sans-serif;font-size:15px;font-weight:700;color:#fff;background:var(--terra);border:none;border-radius:9px;padding:11px 20px;margin-top:16px;cursor:pointer;}
+  .btn:hover{background:#AE5526;} .btn:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+  .scoreline{margin-top:12px;font-size:14px;color:var(--ink);font-weight:600;display:none;}
+  .warn{font-size:12.5px;color:var(--terra);margin:2px 0 12px 38px;display:none;}
+  .emoji{line-height:1;}
+  .play{font-family:Calibri,sans-serif;font-size:14px;font-weight:700;color:#fff;background:var(--green);border:none;border-radius:8px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;}
+  .play:hover{background:#24382e;} .play:disabled{opacity:.55;}
+
+  /* task 1 menu cards */
+  .fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .fcard{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:14px 8px 12px;text-align:center;}
+  .fcard .emoji{font-size:42px;display:block;}
+  .fword{font-family:Georgia,serif;font-size:16px;color:var(--ink);margin:6px 0 9px;}
+  .fplay{font-family:Calibri,sans-serif;font-size:13px;font-weight:700;color:#fff;background:var(--green);border:none;border-radius:7px;padding:6px 12px;cursor:pointer;}
+  .fplay:hover{background:#24382e;} .fplay:disabled{opacity:.5;}
+
+  /* task 2 a/an/some */
+  .arow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 0;border-top:1px solid var(--line);}
+  .arow:first-of-type{border-top:none;}
+  .aemoji{font-size:30px;} .aword{font-family:Georgia,serif;font-size:16px;color:var(--ink);flex:1;min-width:90px;}
+  .opt{font-family:Calibri,sans-serif;font-size:14px;font-weight:700;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:6px 14px;cursor:pointer;margin:2px;}
+  .opt.sel{background:var(--terra);color:#fff;border-color:var(--terra);}
+  .opt.ok{background:#EDF6F0;border-color:var(--good);color:var(--good);}
+  .opt.no{background:#FBEDE4;border-color:var(--terra);color:var(--terra);}
+
+  /* task 3 multi-select */
+  .orow{padding:12px 0;border-top:1px solid var(--line);} .orow:first-of-type{border-top:none;}
+  .picopts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;}
+  .picopt{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 6px 8px;width:92px;text-align:center;cursor:pointer;}
+  .picopt .emoji{font-size:34px;display:block;margin-bottom:4px;}
+  .picopt .pw{font-family:Calibri,sans-serif;font-size:12.5px;font-weight:700;color:var(--ink);}
+  .picopt.sel{border-color:var(--terra);box-shadow:0 0 0 2px rgba(196,98,45,.22);background:#FBF3EC;}
+  .picopt.ok{border-color:var(--good);background:#EDF6F0;} .picopt.no{border-color:var(--terra);background:#FBEDE4;}
+  .hint{font-size:12px;color:var(--muted);margin-top:6px;}
+
+  /* task 4 word tiles */
+  .sblock{padding:10px 0;border-top:1px solid var(--line);} .sblock:first-of-type{border-top:none;}
+  .ans{min-height:44px;background:#F3EEE3;border:1px dashed var(--line);border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px;}
+  .ans.ok{border:1px solid var(--good);background:#EDF6F0;} .ans.no{border:1px solid var(--terra);background:#FBEDE4;}
+  .pool{display:flex;flex-wrap:wrap;gap:7px;}
+  .tile{font-family:Calibri,sans-serif;font-size:15px;font-weight:700;color:var(--ink);background:#fff;border:1.5px solid var(--terra);border-radius:8px;padding:7px 13px;cursor:pointer;}
+  .tile.placed{background:var(--terra);color:#fff;}
+  .correctline{font-family:Georgia,serif;font-size:14px;color:var(--good);margin-top:6px;display:none;}
+
+  .foot{text-align:center;color:#9FB0A6;font-size:13px;margin-top:8px;}
+  .foot b{font-family:Georgia,serif;color:var(--cream);font-weight:400;}
+  @media (max-width:460px){ .tsub{margin-left:0;} .fgrid{grid-template-columns:repeat(2,1fr);} }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow"><span>Homework · Before Class 7</span><span>Pre-A1</span></div>
+    <h1>Get ready for next class</h1>
+    <p class="lede">Warm up for ordering food and drinks, with pictures and sound. About ten minutes. Tasks 2 to 4 check themselves.</p>
+
+    <!-- 1 — the menu -->
+    <section class="card" id="menuCard">
+      <div class="thead"><span class="tasknum">1</span><span class="ttitle">The menu</span><span class="time">3 min</span></div>
+      <p class="tsub">Look at the picture, read the word, and press play to hear it.</p>
+      <p class="warn" id="menuWarn">No voice available in this browser — the pictures and words still work. Try Chrome or Safari for sound.</p>
+      <div class="fgrid" id="menuGrid"></div>
+    </section>
+
+    <!-- 2 — a / an / some -->
+    <section class="card" id="artCard">
+      <div class="thead"><span class="tasknum">2</span><span class="ttitle">a, an or some?</span><span class="time">2 min</span></div>
+      <p class="tsub">Tap the correct word for each thing on the menu.</p>
+      <div id="artRows"></div>
+      <button class="btn" id="artBtn">Check</button>
+      <p class="scoreline" id="artScore"></p>
+    </section>
+
+    <!-- 3 — take the order (multi-select) -->
+    <section class="card" id="orderCard">
+      <div class="thead"><span class="tasknum">3</span><span class="ttitle">Take the order</span><span class="time">3 min</span></div>
+      <p class="tsub">Press play and tap everything the customer orders. There is more than one!</p>
+      <div id="orderRows"></div>
+      <button class="btn" id="orderBtn">Check</button>
+      <p class="scoreline" id="orderScore"></p>
+    </section>
+
+    <!-- 4 — make the request -->
+    <section class="card" id="buildCard">
+      <div class="thead"><span class="tasknum">4</span><span class="ttitle">Make the request</span><span class="time">2 min</span></div>
+      <p class="tsub">Tap the words in order. Tap a word in the box to send it back.</p>
+      <div id="buildBlocks"></div>
+      <button class="btn" id="buildBtn">Check</button>
+      <p class="scoreline" id="buildScore"></p>
+    </section>
+
+    <p class="foot">See you in class — <b>Fernanda</b></p>
+  </div>
+
+<script>
+  function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+  function sameSet(a,b){ if(a.length!==b.length)return false; var s=a.slice().sort().join("|"); return s===b.slice().sort().join("|"); }
+
+  var Speech=(function(){
+    var supported=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+    var enVoice=null;
+    function pick(){ if(!supported)return; var vs=window.speechSynthesis.getVoices()||[]; enVoice=vs.filter(function(v){return /^en/i.test(v.lang);})[0]||vs[0]||null; }
+    if(supported){ pick(); if(window.speechSynthesis.onvoiceschanged!==undefined) window.speechSynthesis.onvoiceschanged=pick; }
+    return { supported:supported, say:function(t,r){ if(!supported)return; window.speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(t); u.lang="en-US"; u.rate=r||0.85; if(enVoice)u.voice=enVoice; window.speechSynthesis.speak(u); } };
+  })();
+
+  var FOOD={
+    coffee:{e:"☕"}, tea:{e:"🍵"}, juice:{e:"🧃"}, water:{e:"💧"},
+    pizza:{e:"🍕"}, burger:{e:"🍔"}, salad:{e:"🥗"}, sandwich:{e:"🥪"},
+    apple:{e:"🍎"}, orange:{e:"🍊"}, soup:{e:"🍲"}
+  };
+
+  /* ---------- TASK 1: the menu ---------- */
+  (function(){
+    if(!Speech.supported) document.getElementById("menuWarn").style.display="block";
+    var order=["coffee","tea","juice","pizza","burger","salad"];
+    var grid=document.getElementById("menuGrid");
+    order.forEach(function(word){
+      var c=document.createElement("div"); c.className="fcard";
+      var e=document.createElement("span"); e.className="emoji"; e.textContent=FOOD[word].e; e.setAttribute("aria-hidden","true");
+      var w=document.createElement("div"); w.className="fword"; w.textContent=word;
+      var p=document.createElement("button"); p.className="fplay"; p.type="button"; p.textContent="▶ Play"; p.disabled=!Speech.supported;
+      p.addEventListener("click", function(){ Speech.say(word); });
+      c.appendChild(e); c.appendChild(w); c.appendChild(p); grid.appendChild(c);
+    });
+  })();
+
+  /* ---------- TASK 2: a / an / some ---------- */
+  (function(){
+    var ROWS=[
+      { w:"sandwich", answer:"a" },
+      { w:"apple",    answer:"an" },
+      { w:"burger",   answer:"a" },
+      { w:"orange",   answer:"an" },
+      { w:"water",    answer:"some" },
+      { w:"soup",     answer:"some" }
+    ];
+    var host=document.getElementById("artRows"), scoreEl=document.getElementById("artScore");
+    var checked=false;
+    ROWS.forEach(function(r){
+      var row=document.createElement("div"); row.className="arow"; row.dataset.answer=r.answer;
+      var e=document.createElement("span"); e.className="aemoji emoji"; e.textContent=FOOD[r.w].e; e.setAttribute("aria-hidden","true");
+      var w=document.createElement("span"); w.className="aword"; w.textContent=r.w;
+      var wrap=document.createElement("span");
+      ["a","an","some"].forEach(function(o){
+        var b=document.createElement("button"); b.className="opt"; b.type="button"; b.textContent=o; b.dataset.val=o;
+        b.addEventListener("click", function(){
+          wrap.querySelectorAll(".opt").forEach(function(x){x.classList.remove("sel","ok","no");});
+          b.classList.add("sel"); row.dataset.val=o;
+          if(checked){checked=false;scoreEl.style.display="none";}
+        });
+        wrap.appendChild(b);
+      });
+      row.appendChild(e); row.appendChild(w); row.appendChild(wrap); host.appendChild(row);
+    });
+    document.getElementById("artBtn").addEventListener("click", function(){
+      checked=true; var score=0,total=ROWS.length;
+      host.querySelectorAll(".arow").forEach(function(row){
+        var chosen=row.dataset.val, ans=row.dataset.answer;
+        row.querySelectorAll(".opt").forEach(function(b){
+          b.classList.remove("sel","ok","no");
+          if(b.dataset.val===ans)b.classList.add("ok");
+          else if(b.dataset.val===chosen)b.classList.add("no");
+        });
+        if(chosen===ans)score++;
+      });
+      scoreEl.style.display="block"; scoreEl.textContent="You got "+score+" / "+total+".";
+    });
+  })();
+
+  /* ---------- TASK 3: take the order (multi-select) ---------- */
+  (function(){
+    var ROUNDS=[
+      { say:"I'd like a pizza and a juice, please.", answer:["pizza","juice"],   opts:["pizza","juice","burger","water"] },
+      { say:"Can I have a burger and a coffee?",     answer:["burger","coffee"], opts:["burger","coffee","salad","tea"] },
+      { say:"I'd like a salad and a water, please.", answer:["salad","water"],   opts:["salad","water","pizza","juice"] }
+    ];
+    var host=document.getElementById("orderRows"), scoreEl=document.getElementById("orderScore");
+    var checked=false;
+    ROUNDS.forEach(function(r){
+      var row=document.createElement("div"); row.className="orow";
+      var play=document.createElement("button"); play.className="play"; play.type="button"; play.innerHTML='<span>▶</span> Play'; play.disabled=!Speech.supported;
+      play.addEventListener("click", function(){ Speech.say(r.say); });
+      var opts=document.createElement("div"); opts.className="picopts";
+      shuffle(r.opts).forEach(function(word){
+        var o=document.createElement("button"); o.className="picopt"; o.type="button"; o.dataset.val=word;
+        o.innerHTML='<span class="emoji" aria-hidden="true">'+FOOD[word].e+'</span><span class="pw">'+word+'</span>';
+        o.addEventListener("click", function(){
+          o.classList.toggle("sel"); o.classList.remove("ok","no");
+          if(checked){checked=false;scoreEl.style.display="none";}
+        });
+        opts.appendChild(o);
+      });
+      var hint=document.createElement("div"); hint.className="hint"; hint.textContent="Tap all the items you hear.";
+      row.appendChild(play); row.appendChild(opts); row.appendChild(hint);
+      row._answer=r.answer; host.appendChild(row);
+    });
+    document.getElementById("orderBtn").addEventListener("click", function(){
+      checked=true; var score=0,total=ROUNDS.length;
+      host.querySelectorAll(".orow").forEach(function(row){
+        var picked=[];
+        row.querySelectorAll(".picopt").forEach(function(o){
+          var isAns=row._answer.indexOf(o.dataset.val)>-1;
+          var isSel=o.classList.contains("sel");
+          if(isSel)picked.push(o.dataset.val);
+          o.classList.remove("ok","no");
+          if(isAns)o.classList.add("ok");            // show the correct items
+          else if(isSel)o.classList.add("no");        // wrongly chosen
+        });
+        if(sameSet(picked,row._answer))score++;
+      });
+      scoreEl.style.display="block"; scoreEl.textContent="You got "+score+" / "+total+" orders exactly right.";
+    });
+  })();
+
+  /* ---------- TASK 4: make the request ---------- */
+  (function(){
+    var SENTS=[
+      ["I'd","like","a","pizza"],
+      ["Can","I","have","the","menu"],
+      ["I'd","like","the","bill"]
+    ];
+    var host=document.getElementById("buildBlocks"), scoreEl=document.getElementById("buildScore");
+    var blocks=[];
+    SENTS.forEach(function(target){
+      var block=document.createElement("div"); block.className="sblock";
+      var ans=document.createElement("div"); ans.className="ans";
+      var pool=document.createElement("div"); pool.className="pool";
+      var correct=document.createElement("div"); correct.className="correctline"; correct.textContent="Answer: "+target.join(" ");
+      block.appendChild(ans); block.appendChild(pool); block.appendChild(correct); host.appendChild(block);
+      var order=[]; var state={target:target,ans:ans,pool:pool,correct:correct,order:order};
+      blocks.push(state);
+      shuffle(target).forEach(function(word){
+        var t=document.createElement("button"); t.className="tile"; t.type="button"; t.textContent=word; t.dataset.word=word;
+        t.addEventListener("click", function(){
+          if(t.classList.contains("placed")){ t.classList.remove("placed"); var i=order.indexOf(t); if(i>-1)order.splice(i,1); }
+          else { t.classList.add("placed"); order.push(t); }
+          reset(state); render(state);
+        });
+        pool.appendChild(t);
+      });
+      render(state);
+    });
+    function render(s){
+      s.ans.innerHTML="";
+      s.order.forEach(function(t){
+        var chip=document.createElement("span"); chip.className="tile placed"; chip.textContent=t.dataset.word; chip.style.cursor="pointer";
+        chip.addEventListener("click", function(){ t.classList.remove("placed"); var i=s.order.indexOf(t); if(i>-1)s.order.splice(i,1); reset(s); render(s); });
+        s.ans.appendChild(chip);
+      });
+    }
+    function reset(s){ s.ans.classList.remove("ok","no"); s.correct.style.display="none"; scoreEl.style.display="none"; }
+    document.getElementById("buildBtn").addEventListener("click", function(){
+      var score=0;
+      blocks.forEach(function(s){
+        var got=s.order.map(function(t){return t.dataset.word.toLowerCase();}).join(" ");
+        var want=s.target.map(function(w){return w.toLowerCase();}).join(" ");
+        var ok=got===want; s.ans.classList.remove("ok","no"); s.ans.classList.add(ok?"ok":"no");
+        s.correct.style.display=ok?"none":"block"; if(ok)score++;
+      });
+      scoreEl.style.display="block"; scoreEl.textContent="You got "+score+" / "+blocks.length+".";
+    });
+  })();
+</script>
+</body>
+</html>
